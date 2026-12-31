@@ -25,7 +25,8 @@ const pose=()=>{const f=ui.build==='factory'||!car.C.susp;Object.assign(car.S,{d
 // ================= camera
 const T={th:.62,ph:1.33,r:10.6,x:0,y:.52,z:0,fov:20};const O={...T};let inside=null,lift=0;
 const VIEWS={q:['Front corner',{th:.62,ph:1.33,r:10.6,y:.52}],front:['Front',{th:0,ph:1.44,r:10.0,y:.55}],right:["Driver's side",{th:Math.PI/2,ph:1.45,r:10.8,y:.52}],q2:['Rear corner',{th:2.5,ph:1.30,r:10.6,y:.52}],rear:['Rear',{th:Math.PI,ph:1.42,r:10.0,y:.55}],left:['Passenger side',{th:-Math.PI/2,ph:1.45,r:10.8,y:.52}],top:['Top',{th:0,ph:.02,r:13.2,y:.5}],bay:['Engine bay',{th:.30,ph:.86,r:2.7,x:1.05,y:.66,fov:36}],seat:["Driver's seat",{in:[-.30,1.005,.375],yaw:0,pitch:-.10,fov:66}],pass:['Passenger seat',{in:[-.30,1.0,-.375],yaw:.30,pitch:-.14,fov:66}],under:['Underneath',{th:.55,ph:2.45,r:8.0,y:.25}],wheel:['Wheel',{th:1.22,ph:1.42,r:1.9,x:1.13,y:.30,z:.7,fov:30}]};
-const shift=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;return w/h<1?1.45*Math.pow(1/(w/h),.55):Math.max(1,1.45/(w/h));};
+// the page may be left while the car is still loading, and a hidden picture has no size
+const shift=()=>{const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;return w/h<1?1.45*Math.pow(1/(w/h),.55):Math.max(1,1.45/(w/h));};
 const setView=(k,snap)=>{const v=VIEWS[k][1];ui.view=k;ui.lift=0;if(k==='bay'&&!open('bonnet'))go('bonnet',1,1500);
   if(v.in){inside={p:new V3(...v.in),yaw:v.yaw,pitch:v.pitch,fov:v.fov};}else{inside=null;Object.assign(T,{x:0,z:0,fov:20},v);T.r*=k==='bay'||k==='wheel'?Math.max(1,shift()*.8):shift();const d=T.th-O.th;T.th=O.th+Math.atan2(Math.sin(d),Math.cos(d));if(k==='under'&&!(world.loc==='white'||world.loc==='dark')){ui.lift=1.75;T.ph=1.62;T.r=7.4*shift();T.y=1.0;}}
   if(snap)Object.assign(O,T);wake();drawViews();};
