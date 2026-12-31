@@ -28,4 +28,4 @@ It is plain HTML, CSS and JavaScript. Serve this folder with any web server, for
 
 ## Credits
 
-Track shapes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. 3D drawing by [three.js](https://threejs.org). Not connected to Mazda, the circuits or any maker whose parts appear on the car.
+Track shapes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. 3D drawing by [three.js](https://threejs.org). Lettering: Barlow and Saira, under the Open Font License. Not connected to Mazda, the circuits or any maker whose parts appear on the car.

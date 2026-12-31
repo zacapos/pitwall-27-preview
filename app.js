@@ -5,7 +5,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ================= the page. The 3D car is only fetched the first time it is opened
 let begin;const opened=new Promise(r=>{begin=r;});UI.page('car',{title:'The car',el:()=>$('#model'),show(){begin();dispatchEvent(new Event('resize'));if(MX.app)MX.app.wake(3);}});Promise.resolve().then(UI.go);await opened;
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error(u));document.head.append(s);});
-try{await script('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js');for(const f of ['core.js','car.js','world.js'])await script(f);({clamp,mix,sst}=MX);V3=THREE.Vector3;}catch(e){console.warn('The 3D code did not load',e);}
+try{await script('vendor/three.min.js');for(const f of ['core.js','car.js','world.js'])await script(f);({clamp,mix,sst}=MX);V3=THREE.Vector3;}catch(e){console.warn('The 3D code did not load',e);}
 // ================= load
 const bar=(p,t)=>{$('#loadb').style.width=p+'%';$('#load .bar').setAttribute('aria-valuenow',Math.round(p));if(t)$('#loadt').textContent=t;};
 const fail=m=>{$('#loadt').textContent=m;$('#load .bar').hidden=true;};
